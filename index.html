@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src blob:; base-uri 'none'; form-action 'none'">
+    <title>Единый портал интерактивных государственных услуг</title>
+    <link rel="stylesheet" href="assets/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/site.min.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="document.css?v=6">
+    <script src="document.js?v=6" defer></script>
+</head>
+<body>
+    <div class="wrap another_wrap">
+        <nav class="navbar-inverse navbar-fixed-top navbar" aria-label="Основная навигация">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" aria-expanded="false" aria-controls="desktop-menu" aria-label="Меню">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="https://repository.gov.uz/">
+                    <img src="assets/logotype.svg" alt="Единый портал интерактивных государственных услуг">
+                </a>
+            </div>
+            <div class="collapse navbar-collapse" id="desktop-menu">
+                <ul class="navbar-nav navbar-right nav">
+                    <li><a href="https://repository.gov.uz/ru">Главная</a></li>
+                    <li class="dropdown lang_part">
+                        <a href="#languages" id="language-button" aria-expanded="false" aria-controls="languages">ru<span class="caret"></span></a>
+                        <ul class="dropdown-menu" id="languages">
+                            <li><a href="https://repository.gov.uz/uz">Ўзбекча</a></li>
+                            <li><a href="https://repository.gov.uz/oz">O‘zbekcha</a></li>
+                            <li><a href="https://repository.gov.uz/ru">Русский</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="https://repository.gov.uz/ru/site/login">Войти</a></li>
+                </ul>
+            </div>
+        </nav>
+        <nav class="navbar-inverse navbar-fixed-top m_mobile navbar" aria-label="Мобильная навигация">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="https://repository.gov.uz/">
+                    <img src="assets/logo_mobile.png" alt="Единый портал интерактивных государственных услуг">
+                </a>
+            </div>
+            <div class="collapse navbar-collapse" id="mobile-menu">
+                <ul class="navbar-nav navbar-right nav">
+                    <li><a href="https://repository.gov.uz/ru">Главная</a></li>
+                    <li><a href="https://repository.gov.uz/ru/site/login">Войти</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="container">
+            <div class="container_in">
+                <div class="row dflex_repo_row">
+                    <div class="col-md-6 vcenter vcenter_first">
+                        <div class="alert-warning alert" id="access-notice">
+                            <button type="button" class="close" id="close-notice" aria-label="Закрыть">×</button>
+                            Для просмотра PDF введите код, который вам передал отправитель документа.
+                        </div>
+                        <h1 class="repo_qr_info">Введите PIN-код для просмотра документа</h1>
+                        <form class="pinForm col-md-6" id="access-form">
+                            <div class="form-group">
+                                <label class="control-label" for="access-code">Код доступа</label>
+                                <input type="password" id="access-code" class="form-control" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="form-status" required>
+                                <p class="help-block" id="form-status" role="status"></p>
+                            </div>
+                            <button type="submit" class="btn btn-primary pull-center" id="open-document">Открыть</button>
+                        </form>
+                        <p class="repo_qr_info qr_blue">Код доступа предоставляет отправитель документа</p>
+                    </div>
+                    <div class="col-md-6 vcenter">
+                        <img class="document-example" src="assets/pin_code_document.jpg" alt="Пример документа с QR-кодом">
+                    </div>
+                </div>
+
+                <section id="document-view" class="document-view" aria-labelledby="pdf-title" hidden>
+                    <h2 class="repo_qr_info" id="pdf-title" tabindex="-1">Документ PDF</h2>
+                    <div class="document-actions">
+                        <a class="btn btn-primary" id="download-pdf" download="document.pdf">Скачать PDF</a>
+                        <a class="btn btn-default" id="open-pdf" target="_blank" rel="noopener noreferrer">Открыть в новой вкладке</a>
+                    </div>
+                    <iframe id="pdf-viewer" title="Просмотр документа PDF"></iframe>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div>
+            <p class="pull-center">© <a href="https://uzinfocom.uz/" target="_blank" rel="noopener noreferrer">UZINFOCOM</a> 2026</p>
+            <p class="pull-right">Просмотр PDF</p>
+        </div>
+    </footer>
+</body>
+</html>
